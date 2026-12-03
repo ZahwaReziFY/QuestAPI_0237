@@ -14,7 +14,7 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp{
-    private val baseUrl = "http://192.168.1.18/umyTI/"
+    private val baseUrl = "http://192.168.1.17/umyTI/"
 
 //    val logging = HttpLoggingInterceptor().apply {
 //        level = HttpLoggingInterceptor.Level.BODY
