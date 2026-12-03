@@ -41,4 +41,11 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): ViewM
             }
         }
     }
+    suspend fun deleteSiswa(id: Int) {
+        try {
+            repositoryDataSiswa.hapusSatuSiswa(id)
+        } catch (e: IOException) {
+            e.printStackTrace()
+        }
+    }
 }
