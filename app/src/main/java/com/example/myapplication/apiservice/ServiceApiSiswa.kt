@@ -17,11 +17,11 @@ interface ServiceApiSiswa {
     .Response<Void>
 
     @GET("baca1Teman.php/{id}")
-    suspend fun getSatuSiswa(@Query( value = "id") id: Int): DataSiswa
+    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
 
     @PUT("editTM.php/{id}")
-    suspend fun editSatuSiswa(@Query( value = "id") id:Int, @Body dataSiswa: DataSiswa):retrofit2.Response<Void>
+    suspend fun editSatuSiswa(@Query("id") id:Int, @Body dataSiswa: DataSiswa):retrofit2.Response<Void>
 
     @DELETE("deleteTM.php/{id}")
-    suspend fun hapusSatuSiswa(@Query( value = "id") id: Int):retrofit2.Response<Void>
+    suspend fun hapusSatuSiswa(@Query("id") id: Int):retrofit2.Response<Void>
 }
