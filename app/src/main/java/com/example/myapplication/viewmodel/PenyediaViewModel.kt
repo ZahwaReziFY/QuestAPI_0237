@@ -17,6 +17,7 @@ object PenyediaViewModel {
             .repositoryDataSiswa) }
         initializer { EntryViewModel(aplikasiDataSiswa().container
             .repositoryDataSiswa) }
-
+        initializer { DetailViewModel(savedStateHandle = this.createSavedStateHandle(),
+            aplikasiDataSiswa().container.repositoryDataSiswa) }
     }
 }
