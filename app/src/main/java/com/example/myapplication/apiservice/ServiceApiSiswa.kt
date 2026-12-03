@@ -2,6 +2,7 @@ package com.example.myapplication.apiservice
 
 import com.example.myapplication.modeldata.DataSiswa
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -18,4 +19,6 @@ interface ServiceApiSiswa {
     @PUT("editTM.php/{id}")
     suspend fun editSatuSiswa(@Query( value = "id") id:Int, @Body dataSiswa: DataSiswa):retrofit2.Response<Void>
 
+    @DELETE("deleteTM.php/{id}")
+    suspend fun hapusSatuSiswa(@Query( value = "id") id: Int):retrofit2.Response<Void>
 }
