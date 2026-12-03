@@ -1,5 +1,6 @@
 package com.example.myapplication.viewmodel
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,6 +11,7 @@ import com.example.myapplication.modeldata.DataSiswa
 import com.example.myapplication.repositori.RepositoryDataSiswa
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
 
 
@@ -24,24 +26,34 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
 
     private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
 
-    var statusUIDetail:StatusUIDetail by mutableStateOf( StatusUIDetail.Loading)
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
 
     init {
         getSatuSiswa()
     }
 
-    fun getSatuSiswa(){
+    fun getSatuSiswa() {
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
                 StatusUIDetail.Success(satuSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
-            }
-            catch (e: IOException){
+            } catch (e: IOException) {
                 StatusUIDetail.Error
-            }
-            catch (e: HttpException){
+            } catch (e: HttpException) {
                 StatusUIDetail.Error
             }
         }
     }
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
+        if (resp.isSuccessful) {
+            println("Sukses Hapus Data : ${resp.message()}")
+        } else {
+            println("Gagal Hapus Data : ${resp.errorBody()}")
+        }
+    }
+}
