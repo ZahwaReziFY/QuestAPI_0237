@@ -9,12 +9,15 @@ import retrofit2.http.PUT
 import retrofit2.http.Query
 
 interface ServiceApiSiswa {
-    @GET("baca1Teman.php/{id}")
-    suspend fun getSatuSiswa(@Query( value = "id") id: Int): DataSiswa
+    @GET("bacateman.php")
+    suspend fun getSiswa(): List<DataSiswa>
 
     @POST("insertTM.php")
     suspend fun postSiswa(@Body dataSiswa: DataSiswa):retrofit2
     .Response<Void>
+
+    @GET("baca1Teman.php/{id}")
+    suspend fun getSatuSiswa(@Query( value = "id") id: Int): DataSiswa
 
     @PUT("editTM.php/{id}")
     suspend fun editSatuSiswa(@Query( value = "id") id:Int, @Body dataSiswa: DataSiswa):retrofit2.Response<Void>
